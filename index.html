@@ -185,6 +185,9 @@ h1.rv.in::after{width:44px;transition:width .7s cubic-bezier(.16,1,.3,1) calc(va
 @keyframes headerLight{from{background-position:100% 0}to{background-position:-100% 0}}
 @media (prefers-reduced-motion:reduce){.top::after{animation:none;opacity:0}}
 @media print{.top::before,.top::after{display:none}}
+/* the folding blocks tilt toward the viewer; never let that widen the page */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+main{overflow-x:hidden;overflow-x:clip}
 </style>
 </head>
 <body>
@@ -631,7 +634,7 @@ var foldKick=function(){};
       if(now>=1){el.style.transform=el.style.opacity=el.style.filter=el.style.transformOrigin="";continue}
       var shut=1-ease(now);
       el.style.transformOrigin=from;
-      el.style.transform="perspective(700px) rotateX("+(dir*42*shut).toFixed(2)+"deg) scale("+(1-.08*shut).toFixed(4)+")";
+      el.style.transform="perspective(1100px) rotateX("+(dir*28*shut).toFixed(2)+"deg) scale("+(1-.08*shut).toFixed(4)+")";
       el.style.opacity=(1-.85*shut).toFixed(3);
       el.style.filter="blur("+(9*shut).toFixed(1)+"px) brightness("+(1-.12*shut).toFixed(3)+")";
     }
